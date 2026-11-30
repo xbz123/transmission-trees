@@ -1,0 +1,1 @@
+k=7 trees=115 configs=1438 monos=1947173 neg=0 coupled=0 zero=0 zero_lb=6261 time=2358.0s

@@ -1,0 +1,2 @@
+k=9 trees=719 configs=433 monos=91475 lb_neg=0 lb_zero=1224 time=1.7s
+k=10 trees=1842 configs=1123 monos=47261 lb_neg=0 lb_zero=456 time=0.7s

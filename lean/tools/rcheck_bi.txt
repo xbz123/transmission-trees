@@ -1,0 +1,11 @@
+bi k=0 configs=1 monos=1 lb_neg=0 lb_zero=1 time=0.0s
+bi k=1 configs=2 monos=0 lb_neg=0 lb_zero=0 time=0.0s
+bi k=2 configs=5 monos=5 lb_neg=0 lb_zero=5 time=0.0s
+bi k=3 configs=12 monos=40 lb_neg=0 lb_zero=18 time=0.0s
+bi k=4 configs=30 monos=340 lb_neg=0 lb_zero=119 time=0.0s
+bi k=5 configs=74 monos=2106 lb_neg=0 lb_zero=452 time=0.3s
+bi k=6 configs=188 monos=9712 lb_neg=0 lb_zero=1186 time=0.4s
+bi k=7 configs=478 monos=31776 lb_neg=0 lb_zero=2150 time=0.5s
+bi k=8 configs=1235 monos=68712 lb_neg=0 lb_zero=2521 time=1.1s
+bi k=9 configs=3214 monos=86400 lb_neg=0 lb_zero=1680 time=2.0s
+bi k=10 configs=8450 monos=48000 lb_neg=0 lb_zero=480 time=2.4s
