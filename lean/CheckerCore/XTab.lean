@@ -2,7 +2,7 @@
   The table of nonzero coefficients `[x^m] Φ_o(t)` for the plane trees `t ∈ trees j` (`j ≤ 5`),
   nodes `o` (`0` = root, `e + 1`), full-support `m` of degree `4` or `5` (entries
   `(j, index of t, o, m, value)`).  Generated from `boxPhi`; verified in
-  `Transmission/Variance/Skel/Canon.lean`.
+  `Transmission/Variance/Skel/CheckTable.lean` (`tabOK_eq`).
 -/
 namespace Transmission
 namespace Chk

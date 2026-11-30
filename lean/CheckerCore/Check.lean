@@ -9,7 +9,7 @@
     `T_m = contract (supp m) T` renamed to positions, `o_m` = the cluster of `o`; the coefficient
     is looked up in the table `xtab` of small trees;
   * `checkC`: `dpv(a_c) + Σ_q min(dpv(a_{c−q}), 0) · w(c − q, q) ≥ 0`.
-  The semantics (`aF`, `dpv`, `wgt`) are connected in `Transmission/Variance/Skel/Canon.lean`.
+  The semantics (`aF`, `dpv`, `wgt`) are connected in `Transmission/Variance/Skel/CheckA.lean`.
 -/
 import CheckerCore.Gen
 import CheckerCore.XTab
