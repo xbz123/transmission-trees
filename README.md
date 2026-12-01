@@ -6,7 +6,7 @@ results about the distribution of transmissions in trees, with a shared Lean 4 +
 | Result | Lean | Status |
 |---|---|---|
 | **Variance theorem.** `V(T) = Σ_{u<v} (σ_u − σ_v)² ≤ V(P_n) = n²(n−2)(n−1)(n+1)(n+2)/180`, equality only for the path. This is Conjecture 2 of Davila (preprint, 28 July 2026), whose `V` is ours divided by `n`; it implies the lower bound in his Conjecture 1. | `lean/Transmission/Variance/` | Complete (0 `sorry`) |
-| TTI: `Σ_{u<v} |σ_u − σ_v| ≤ TTI(P_n)`, equality only for the path | separate repository [`xbz123/tti-tree-conjecture`](https://github.com/xbz123/tti-tree-conjecture) | Complete (0 `sorry`) |
+| TTI: `Σ_{u<v} \|σ_u − σ_v\| ≤ TTI(P_n)`, equality only for the path | separate repository [`xbz123/tti-tree-conjecture`](https://github.com/xbz123/tti-tree-conjecture) | Complete (0 `sorry`) |
 
 ## Main statements
 
@@ -35,14 +35,16 @@ Here `sigma T v = ∑ x, (T.dist v x : ℤ)` (`Common/Defs.lean`).
 | `degOK_eq` | `Variance/Skel/DegCheck.lean` | low and top degrees of the leaf terms, trees with ≤ 6 edges |
 | `tabOK_eq` | `Variance/Skel/CheckTable.lean` | coefficient table `CheckerCore/XTab.lean` (unique centroid) |
 | `tabBOK_eq` | `Variance/Skel/BiTable.lean` | coefficient table `CheckerCore/XBTab.lean` (bicentroid) |
-| `checkAll_le8`, `checkAll_9`, `checkAll_10` | `Variance/Skel/Run/` | finite check, unique centroid, all plane trees with ≤ 10 edges |
-| `checkBi_all` | `Variance/Skel/Run/Bi.lean` | finite check, bicentroid, all plane trees with ≤ 11 edges |
+| `checkAll_le8`, `checkAll_9`, `checkAll_10` | `Variance/Skel/Run/` | finite check, unique centroid, all plane trees with ≤ 10 edges whose root has at least two branches (the unique-centroid case) |
+| `checkBi_all` | `Variance/Skel/Run/Bi.lean` | finite check, bicentroid, all plane trees with ≤ 11 edges, the central edge included |
 
-The checked functions live in `CheckerCore/` (no Mathlib, precompiled with `precompileModules`).
-Their soundness, i.e. that a `true` result implies the needed inequality, is proved in Lean
-(`Skel/CheckA.lean`, `Skel/BiA.lean`). `native_decide` additionally trusts the Lean compiler and
-the native implementations of core `Nat`/`Int`/`Array`/`Thunk` operations. The project itself
-contains no `axiom`, `sorry`, `unsafe`, `implemented_by` or `extern`.
+The finite checks `checkAllK`, `checkBiK` and the coefficient tables live in `CheckerCore/`
+(no Mathlib, precompiled with `precompileModules`); `degOK`, `tabOK` and `tabBOK` are defined in
+the `Skel/` files listed above. The soundness of the finite checks, i.e. that a `true` result
+implies the needed inequality, is proved in Lean (`Skel/CheckA.lean`, `Skel/BiA.lean`).
+`native_decide` additionally trusts the Lean compiler and the native implementations of core
+`Nat`/`Int`/`Array`/`Thunk` operations. Apart from these seven certificates, the Lean sources of
+this project contain no `axiom`, `sorry`, `unsafe`, `implemented_by` or `extern`.
 
 ## Layout
 
@@ -60,6 +62,10 @@ lean/
 
 Each further result gets its own folder next to `Variance/` and reuses `Common/`.
 
+Comments of the form "variance proof v2, §…" (and `proof_variance_v2.md` in `Common/Line.lean`)
+refer to the sections and lemmas of the paper proof, which is not yet published; the Lean
+development does not depend on it.
+
 ## Build
 
 Lean `v4.37.0-rc1`, Mathlib `v4.37.0-rc1` (same as the TTI repository).
@@ -72,6 +78,18 @@ lake build
 
 A build from scratch runs the seven `native_decide` checks, which take more than an hour of CPU
 time in total (most of it `checkAll_10`).
+
+To print the axioms of the main theorems after the build (`Axioms.lean` is not part of the
+default build target):
+
+```
+cd lean
+lake env lean Transmission/Variance/Axioms.lean
+```
+
+## AI assistance
+
+The Lean formalisation was developed with the assistance of Claude (Anthropic).
 
 ## License
 
