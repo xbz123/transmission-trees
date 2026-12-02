@@ -1,5 +1,7 @@
 # Transmission problems on trees: Lean formalisations
 
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24742200.svg)](https://doi.org/10.5281/zenodo.24742200)
+
 For a vertex `v` of a tree `T` let `σ(v) = Σ_x d(v, x)` be its transmission. This repository collects
 results about the distribution of transmissions in trees, with a shared Lean 4 + Mathlib library.
 
