@@ -1,0 +1,20 @@
+{
+  "title": "Transmission problems on trees: Lean formalisations (variance theorem)",
+  "upload_type": "software",
+  "description": "<p>Lean 4 + Mathlib formalisation of the variance theorem for transmissions in trees: for every tree T on n vertices, V(T) = Σ<sub>u&lt;v</sub> (σ(u) − σ(v))<sup>2</sup> ≤ V(P<sub>n</sub>) = n<sup>2</sup>(n−2)(n−1)(n+1)(n+2)/180, with equality only for the path. This is Conjecture 2 of Davila (2026) and implies the lower bound in his Conjecture 1. The development has no sorry; it uses seven native_decide certificates for finite checks.</p>",
+  "creators": [
+    {
+      "name": "Xie, Bingzhou"
+    }
+  ],
+  "license": "Apache-2.0",
+  "keywords": [
+    "trees",
+    "transmission",
+    "variance",
+    "Wiener index",
+    "extremal graph theory",
+    "Lean 4",
+    "formal verification"
+  ]
+}
